@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tente de Gagner un Maillot Gratuit</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f6f9;
+      color: #333;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0077ff, #00c3ff);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    header img.logo {
+      position: absolute;
+      left: 20px;
+      width: 50px;
+      height: 50px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 26px;
+      text-align: center;
+    }
+
+    /* Container en 2 colonnes */
+    .container {
+      display: flex;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .left,
+    .right {
+      flex: 1;
+    }
+
+    .box {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Galerie */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      padding: 30px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Formulaire */
+    .form-container {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #0077ff;
+    }
+
+    form input,
+    form select,
+    textarea {
+      width: 100%;
+      padding: 14px;
+      margin: 12px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    form input:focus,
+    form select:focus,
+    textarea:focus {
+      border-color: #0077ff;
+      outline: none;
+      box-shadow: 0 0 6px rgba(0, 119, 255, 0.4);
+    }
+
+    .paypal-btn {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    /* Carrousel */
+    .carousel {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      margin-top: 15px;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+      will-change: transform;
+    }
+
+    /* chaque image prend 100% du conteneur (slide plein écran) */
+    .carousel img {
+      flex: 0 0 100%;
+      width: 100%;
+      border-radius: 12px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .carousel-buttons {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .carousel-buttons button {
+      pointer-events: auto;
+      background: rgba(0, 0, 0, 0.5);
+      border: none;
+      color: white;
+      padding: 8px;
+      cursor: pointer;
+      border-radius: 50%;
+    }
+
+    /* Commentaires */
+    .comments-container {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 25px;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    }
+
+    .comments-container h3 {
+      margin-bottom: 15px;
+      color: #0077ff;
+      text-align: center;
+    }
+
+    .comment {
+      background: #f4f6f9;
+      padding: 12px;
+      border-radius: 10px;
+      margin: 10px 0;
+    }
+
+    .comment strong {
+      color: #0077ff;
+    }
+
+    /* Footer */
+    footer {
+      background: #222;
+      color: #bbb;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    footer a {
+      color: #00c3ff;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <img src="maillot.jpg" alt="Logo" class="logo">
+    <h1>🎉 Tente de gagner un maillot gratuit 🎉 <br>(nous avons tous les maillots)</h1>
+  </header>
+
+  <!-- 2 colonnes -->
+  <div class="container">
+    <!-- Partie gauche -->
+    <div class="left">
+      <div class="box">
+        <h2>À propos du site</h2>
+        <p>
+          Bienvenue sur notre concours exclusif !
+          Participez pour tenter de gagner le maillot de votre club ou joueur préféré.
+          Choisissez la taille, la couleur, répondez à une petite question et validez votre participation.
+        </p>
+      </div>
+      <div class="carousel">
+        <div class="carousel">
+          <img src="mbappe.jpg" alt="Mbappé - PSG">
+          <img src="messi.jpg" alt="Messi - Inter Miami">
+          <img src="ronaldo.jpg" alt="Ronaldo - Al Nassr">
+        </div>
+        <div class="carousel-buttons">
+          <button id="prev">‹</button>
+          <button id="next">›</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Partie droite -->
+    <div class="right">
+      <!-- Galerie -->
+      <section class="gallery">
+        <img src="psg.jpg" alt="PSG">
+        <img src="real.jpg" alt="Real Madrid">
+        <img src="barcelone.jpg" alt="Barça">
+        <img src="bayern.jpg" alt="bayern">
+      </section>
+
+      <!-- Formulaire -->
+      <div class="form-container">
+        <h2>Formulaire de Participation</h2>
+        <form>
+          <input type="email" name="email" placeholder="Adresse courriel" required>
+          <input type="text" name="club" placeholder="Nom du club (ex: PSG, Real Madrid...)" required>
+          <input type="text" name="couleur" placeholder="Couleur souhaitée" required>
+
+          <select name="taille" required>
+            <option value="">Sélectionnez votre taille</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="XXL">XXL</option>
+          </select>
+
+          <select name="question" required>
+            <option value="">Choisissez une question</option>
+            <option value="competition">Quelle est votre compétition préférée ?</option>
+            <option value="joueur">Quel est votre joueur favori ?</option>
+            <option value="club">Depuis combien de temps supportez-vous votre club ?</option>
+          </select>
+          <input type="text" name="reponse" placeholder="Votre réponse" required>
+
+          <select name="pays" required>
+            <option value="">Sélectionnez votre pays</option>
+            <option value="France">France</option>
+            <option value="Belgique">Belgique</option>
+            <option value="Suisse">Suisse</option>
+            <option value="Canada">Canada</option>
+            <option value="Maroc">Maroc</option>
+            <option value="Algérie">Algérie</option>
+            <option value="Tunisie">Tunisie</option>
+            <option value="Côte d'Ivoire">Côte d'Ivoire</option>
+            <option value="Sénégal">Sénégal</option>
+            <option value="Autre">Autre...</option>
+          </select>
+
+          <!-- Paiement -->
+          <div class="paypal-btn">
+            <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+              <input type="hidden" name="cmd" value="_xclick">
+              <input type="hidden" name="business" value="VOTRE-EMAIL-PAYPAL@domaine.com">
+              <input type="hidden" name="item_name" value="Participation au tirage au sort - Maillot">
+              <input type="hidden" name="currency_code" value="EUR">
+              <input type="hidden" name="amount" value="5.99">
+              <input type="submit" value="💳 Payer 5,99 € avec PayPal">
+            </form>
+          </div>
+          <div id="paypal-button-container" style="margin-top:20px;"></div>
+        </form>
+      </div>
+
+      <!-- Commentaires -->
+      <div class="comments-container">
+        <h3>💬 Commentaires</h3>
+        <form id="commentForm">
+          <input type="text" id="name" placeholder="Votre nom" required>
+          <textarea id="message" rows="3" placeholder="Écrivez votre commentaire..." required></textarea>
+          <button type="submit">Envoyer</button>
+        </form>
+        <div id="commentsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 - Concours Maillot | Développé avec ❤</p>
+    <p><a href="#">Conditions d’utilisation</a> | <a href="#">Politique de confidentialité</a></p>
+  </footer>
+  <script>
+    let slides = document.querySelectorAll('.carousel .slide');
+    let currentSlide = 0;
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove('active');
+        if (i === index) {
+          slide.classList.add('active');
+        }
+      });
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    setInterval(nextSlide, 3000); // Changer toutes les 3 secondes
+  </script>
+
+  <script src="https://www.paypal.com/sdk/js?client-id=sb&currency=EUR"></script>
+  <script>
+    paypal.Buttons({
+      style: { shape: 'pill', color: 'blue', layout: 'vertical', label: 'paypal' },
+      createOrder: function (data, actions) {
+        return actions.order.create({
+          purchase_units: [{ amount: { value: '5.99' } }]
+        });
+      },
+      onApprove: function (data, actions) {
+        return actions.order.capture().then(function (details) {
+          alert('Merci ' + details.payer.name.given_name + '! Votre paiement est confirmé.');
+        });
+      }
+    }).render('#paypal-button-container');
+  </script>
+
+  <!-- Script Commentaires : utilise addEventListener pour ne pas écraser d'autres onload -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const commentForm = document.getElementById('commentForm');
+      const commentsList = document.getElementById('commentsList');
+
+      // Charger commentaires depuis localStorage
+      const savedComments = JSON.parse(localStorage.getItem('comments')) || [];
+      savedComments.forEach(c => addCommentToDOM(c.name, c.message));
+
+      function addCommentToDOM(name, message) {
+        const commentDiv = document.createElement('div');
+        commentDiv.classList.add('comment');
+        commentDiv.innerHTML = "<strong>" + escapeHtml(name) + ":</strong> " + escapeHtml(message);
+        commentsList.prepend(commentDiv);
+      }
+
+      function saveComment(name, message) {
+        const saved = JSON.parse(localStorage.getItem('comments')) || [];
+        saved.unshift({ name, message });
+        localStorage.setItem('comments', JSON.stringify(saved));
+      }
+
+      commentForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const message = document.getElementById('message').value.trim();
+        if (!name || !message) return;
+        addCommentToDOM(name, message);
+        saveComment(name, message);
+        commentForm.reset();
+      });
+
+      // petite fonction d'échappement pour éviter injections HTML via les commentaires
+      function escapeHtml(unsafe) {
+        return unsafe
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+    });
+  </script>
+
+</body>
+
+</html>
